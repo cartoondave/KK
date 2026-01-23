@@ -590,8 +590,6 @@ body {
     }
 }
 
-
-
 /* Curriculum Note Section */
 .descriptor-note-section {
     margin-top: 15px;
@@ -615,28 +613,6 @@ body {
     outline: none;
     border-color: #667eea;
 }
-
-.btn-small {
-    background: #667eea;
-    color: white;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    transition: all 0.3s;
-}
-
-.btn-small:hover {
-    background: #5568d3;
-    transform: translateY(-1px);
-}
-
-.btn-small:active {
-    transform: translateY(0);
-}
-
 
 /* Personal Tab Styles */
 .personal-section {
@@ -731,7 +707,6 @@ body {
     border-left-color: #17a2b8; /* Life Events - teal */
 }
 
-
 /* Student Card Actions */
 .student-card-actions {
     display: flex;
@@ -799,7 +774,6 @@ body {
     gap: 5px;
 }
 
-
 /* Assessment Results Table */
 .modal-wide {
     max-width: 800px;
@@ -855,7 +829,6 @@ body {
 .results-table tbody tr:nth-child(even):hover {
     background: #e9ecef;
 }
-
 
 /* Assessment Actions */
 .assessment-actions {

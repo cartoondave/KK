@@ -74,7 +74,7 @@
                 <div id="personalContent"></div>
             </div>
 
-                        <!-- Settings View -->
+            <!-- Settings View -->
             <div id="settingsView" class="view">
                 <h2>Settings</h2>
                 
@@ -88,22 +88,18 @@
 
                 <h3>Google Sheets Integration</h3>
                 <div class="alert alert-info">
-                    <strong>Quick Setup:</strong><br>
-                    1. Create a new Google Sheet<br>
-                    2. Add the Apps Script (instructions below)<br>
-                    3. Deploy and copy the Web App URL<br>
-                    4. Paste the URL below
+                    <strong>Pre-configured!</strong><br>
+                    Your Google Sheet is already connected. Data automatically syncs with every change.
                 </div>
 
                 <div class="form-group">
-                    <label>Google Apps Script URL:</label>
-                    <input type="text" id="scriptUrl" placeholder="https://script.google.com/macros/s/...">
+                    <label>Google Apps Script URL (Read-Only):</label>
+                    <input type="text" id="scriptUrl" placeholder="Loading..." readonly>
                 </div>
 
-                <button onclick="app.saveGoogleSettings()" class="btn btn-success">Save Script URL</button>
                 <button onclick="app.testConnection()" class="btn btn-secondary">Test Connection</button>
-                <button onclick="app.syncData()" class="btn">⬆️ Sync Now (Upload)</button>
-                <button onclick="app.loadFromGoogleSheets()" class="btn">⬇️ Load from Sheets</button>
+                <button onclick="app.syncData()" class="btn">⬆️ Sync Now</button>
+                <button onclick="app.loadFromGoogleSheets(false)" class="btn">⬇️ Reload from Sheets</button>
 
                 <hr style="margin: 30px 0;">
 
@@ -111,6 +107,13 @@
                 <button onclick="app.exportData()" class="btn">📥 Export All Data</button>
                 <button onclick="app.importData()" class="btn">📤 Import Data</button>
                 <input type="file" id="importFile" accept=".json" style="display: none;" onchange="app.handleImport(event)">
+                
+                <hr style="margin: 30px 0;">
+                
+                <h3>Troubleshooting</h3>
+                <button onclick="localStorage.clear(); alert('Cache cleared! Please refresh the page.'); location.reload();" class="btn btn-danger">
+                    Clear All Cache & Reload
+                </button>
             </div>
         </div>
     </div>
@@ -240,7 +243,7 @@
         </div>
     </div>
 
-        <!-- Assessment Results Modal -->
+    <!-- Assessment Results Modal -->
     <div id="assessmentResultsModal" class="modal">
         <div class="modal-content modal-wide">
             <div class="modal-header">
@@ -251,7 +254,7 @@
         </div>
     </div>
 
-        <script src="curriculum-data.js"></script>
+    <script src="curriculum-data.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
