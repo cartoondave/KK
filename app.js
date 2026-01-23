@@ -9,7 +9,7 @@ const app = {
         curriculumNotes: {}, // studentId -> { descriptorCode: note }
         notes: {},
         googleSettings: {
-            scriptUrl: 'https://script.google.com/macros/s/AKfycbwVyHuNh-OR5EpElRfTeOC9rTVvznAtgr6j4Szy6LrZijsTVWhCwRcHp2DTJ1BjyhChBg/exec',
+            scriptUrl: 'https://script.google.com/macros/s/AKfycbyhOs_83y3dFFZJIH-cntnkrGLSUYh_XP8j8ipvkr_qjhGJ1MVC_h4X8lnsk371AWRX/exec',
             lastSync: null
         },
         currentStudent: null,
@@ -928,7 +928,7 @@ const app = {
         if (saved) {
             const parsed = JSON.parse(saved);
             // Always use the hardcoded script URL
-            parsed.googleSettings.scriptUrl = 'https://script.google.com/macros/s/AKfycbwVyHuNh-OR5EpElRfTeOC9rTVvznAtgr6j4Szy6LrZijsTVWhCwRcHp2DTJ1BjyhChBg/exec';
+            parsed.googleSettings.scriptUrl = 'https://script.google.com/macros/s/AKfycbyhOs_83y3dFFZJIH-cntnkrGLSUYh_XP8j8ipvkr_qjhGJ1MVC_h4X8lnsk371AWRX/exec';
             this.state = parsed;
         }
     },
@@ -958,7 +958,7 @@ const app = {
                 const imported = JSON.parse(e.target.result);
                 if (confirm('This will replace all current data. Are you sure?')) {
                     // Keep the hardcoded script URL
-                    imported.googleSettings.scriptUrl = 'https://script.google.com/macros/s/AKfycbwVyHuNh-OR5EpElRfTeOC9rTVvznAtgr6j4Szy6LrZijsTVWhCwRcHp2DTJ1BjyhChBg/exec';
+                    imported.googleSettings.scriptUrl = 'https://script.google.com/macros/s/AKfycbyhOs_83y3dFFZJIH-cntnkrGLSUYh_XP8j8ipvkr_qjhGJ1MVC_h4X8lnsk371AWRX/exec';
                     this.state = imported;
                     this.saveState();
                     alert('Data imported successfully!');
