@@ -75,8 +75,8 @@ const app = {
         this.updatePersonalStudentSelect();
         
         // Show the hardcoded URL in settings (read-only)
-        if (document.getELementById('scriptUrl')){
-            document.getELementById('scriptUrl').value = this.state.googleSettings.scriptUrl;
+        if (document.getElementById('scriptUrl')){
+            document.getElementById('scriptUrl').value = this.state.googleSettings.scriptUrl;
             document.getElementById('scriptUrl').readOnly = true;
 
             document.getElementById('scriptUrl').style.background = '#F0F0F0';
@@ -1054,7 +1054,7 @@ const app = {
 
     async loadFromGoogleSheets(silent = false) {
         const scriptUrl = this.state.googleSettings.scriptUrl;
-        if (!silent && !confirm('This will replace your current local data with data from Google Sheets. Continue?') {
+        if (!silent && !confirm('This will replace your current local data with data from Google Sheets. Continue?')) {
             return;
         }
 
