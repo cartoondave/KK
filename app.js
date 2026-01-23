@@ -9,10 +9,11 @@ const app = {
         curriculumNotes: {}, // studentId -> { descriptorCode: note }
         notes: {},
         googleSettings: {
-            scriptUrl: '',
+            scriptUrl: 'https://script.google.com/macros/s/AKfycbwVyHuNh-OR5EpElRfTeOC9rTVvznAtgr6j4Szy6LrZijsTVWhCwRcHp2DTJ1BjyhChBg/exec',
             lastSync: null
         },
-        currentStudent: null
+        currentStudent: null,
+        currentPersonalStudent: null
     },
 
     // Initialize
@@ -20,6 +21,8 @@ const app = {
         this.loadState();
         if (this.state.isLoggedIn) {
             this.showMainApp();
+            // Auto-load from Google Sheets on startup
+            this.loadFromGoogleSheets(true);// silent load on init
         }
         this.updateGradeExample();
         this.setupEventListeners();
@@ -48,6 +51,8 @@ const app = {
             this.state.isLoggedIn = true;
             this.saveState();
             this.showMainApp();
+            // Load fresh data from Google Sheets after login
+            this.loadFromGoogleSheets(false); // show alert on manual login
         } else {
             alert('Incorrect PIN');
         }
@@ -67,10 +72,14 @@ const app = {
         this.renderStudents();
         this.renderAssessments();
         this.updateCurriculumStudentSelect();
+        this.updatePersonalStudentSelect();
         
-        // Load Google settings if saved
-        if (this.state.googleSettings.scriptUrl) {
-            document.getElementById('scriptUrl').value = this.state.googleSettings.scriptUrl;
+        // Show the hardcoded URL in settings (read-only)
+        if (document.getELementById('scriptUrl')){
+            document.getELementById('scriptUrl').value = this.state.googleSettings.scriptUrl;
+            document.getElementById('scriptUrl').readOnly = true;
+
+            document.getElementById('scriptUrl').style.background = '#F0F0F0';
         }
     },
 
@@ -918,7 +927,10 @@ const app = {
     loadState() {
         const saved = localStorage.getItem('assessmentTrackerState');
         if (saved) {
-            this.state = JSON.parse(saved);
+            const parsed = JSON.parse(saved);
+            // Always use the hardcoded script URL
+            parsed.googleSettings.scriptUrl = 'https://script.google.com/macros/s/AKfycbwVyHuNh-OR5EpElRfTeOC9rTVvznAtgr6j4Szy6LrZijsTVWhCwRcHp2DTJ1BjyhChBg/exec';
+            this.state = parsed;
         }
     },
 
@@ -946,6 +958,8 @@ const app = {
             try {
                 const imported = JSON.parse(e.target.result);
                 if (confirm('This will replace all current data. Are you sure?')) {
+                    // Keep the hardcoded script URL
+                    imported.googleSettings.scriptUrl = 'https://script.google.com/macros/s/AKfycbwVyHuNh-OR5EpElRfTeOC9rTVvznAtgr6j4Szy6LrZijsTVWhCwRcHp2DTJ1BjyhChBg/exec';
                     this.state = imported;
                     this.saveState();
                     alert('Data imported successfully!');
@@ -960,9 +974,8 @@ const app = {
 
     // Google Sheets Integration (Apps Script)
     saveGoogleSettings() {
-        this.state.googleSettings.scriptUrl = document.getElementById('scriptUrl').value.trim();
-        this.saveState();
-        alert('Google Script URL saved! Click "Test Connection" to verify, then "Sync Now" to upload your data.');
+        // URL is hardcoded, so this doesn't do anything
+        alert('Google Sheets URL is pre-configured.  No changes needed!');
     },
 
     async testConnection() {
@@ -1036,21 +1049,17 @@ const app = {
             console.error('Sync error:', err);
             this.updateSyncStatus('error');
         }
+            alert('Please enter your Google Apps Script URL first');
     },
 
-    async loadFromGoogleSheets() {
+    async loadFromGoogleSheets(silent = false) {
         const scriptUrl = this.state.googleSettings.scriptUrl;
-        if (!scriptUrl) {
-            alert('Please enter your Google Apps Script URL first');
-            return;
-        }
-
-        if (!confirm('This will replace your current local data with data from Google Sheets. Continue?')) {
+        if (!silent && !confirm('This will replace your current local data with data from Google Sheets. Continue?') {
             return;
         }
 
         this.updateSyncStatus('syncing');
-        
+    
         try {
             const response = await fetch(scriptUrl + '?action=load');
             const result = await response.json();
@@ -1073,15 +1082,20 @@ const app = {
                 this.updatePersonalStudentSelect();
                 
                 this.updateSyncStatus('synced');
+                if (!silent) {
+                    
                 alert('✓ Data loaded from Google Sheets successfully!');
             } else {
-                alert('No data found in Google Sheets. Use "Sync Now" to upload your local data first.');
-                this.updateSyncStatus('error');
+                this.updateSyncStatus('synced');
+                if (!silent) {
+                    // No data found - this is okay for first use
+                    console.log('No data in Google Sheets yet');
             }
         } catch (err) {
-            alert('Error loading data from Google Sheets. Please check your connection.');
             console.error('Load error:', err);
-            this.updateSyncStatus('error');
+            this.updateSyncStatus('synced'); // Don't show error on silent load
+            if (!silent) {
+                alert('Error loading data from Google Sheets. Using local data.');
         }
     },
 
